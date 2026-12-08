@@ -1,268 +1,284 @@
-/*==================== MENU SHOW Y HIDDEN ====================*/
-// Wait for DOM to be ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeNavigation);
-} else {
-    initializeNavigation();
-}
+/*=====================================================================
+  Chamoda Pramudika — Portfolio scripts
+=====================================================================*/
+(function () {
+    'use strict';
 
-function initializeNavigation() {
-    const navMenu = document.getElementById('nav-menu');
-    const navToggle = document.getElementById('nav-toggle');
-    const navClose = document.getElementById('nav-close');
-    const navLinks = document.querySelectorAll('.nav__link');
-    
-    console.log('Navigation initialized:', {
-        navMenu: !!navMenu,
-        navToggle: !!navToggle,
-        navClose: !!navClose,
-        hasShowMenu: navMenu ? navMenu.classList.contains('show-menu') : false
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /*==================== THEME ====================*/
+    const root = document.documentElement;
+    const themeButton = $('#theme-button');
+
+    themeButton?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('selected-theme', next); } catch (e) { /* storage unavailable */ }
     });
-    
-    // Ensure menu is hidden by default
-    if(navMenu) {
-        navMenu.classList.remove('show-menu');
-        console.log('Menu classes after init:', navMenu.className);
-    }
-    
-    // Show menu
-    if(navToggle && navMenu){
-        navToggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            console.log('Toggle clicked - adding show-menu class');
-            navMenu.classList.add('show-menu');
-            console.log('Menu classes after toggle:', navMenu.className);
+
+    /*==================== MOBILE MENU ====================*/
+    const navMenu = $('#nav-menu');
+    const navToggle = $('#nav-toggle');
+
+    const setMenu = (open) => {
+        navMenu.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+    };
+
+    navToggle?.addEventListener('click', () => setMenu(!navMenu.classList.contains('is-open')));
+    $$('.nav__link').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', (e) => {
+        if (navMenu.classList.contains('is-open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+            setMenu(false);
+        }
+    });
+
+    /*==================== SCROLL: HEADER, PROGRESS, SCROLL-UP ====================*/
+    const header = $('#header');
+    const progress = $('#progress');
+    const scrollUp = $('#scroll-up');
+    let ticking = false;
+
+    const onScroll = () => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        header.classList.toggle('is-scrolled', y > 20);
+        scrollUp.classList.toggle('is-visible', y > 600);
+        progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+        ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive: true });
+    onScroll();
+
+    /*==================== ACTIVE NAV LINK ====================*/
+    const navLinks = $$('.nav__link');
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((l) => l.classList.toggle('active-link', l.getAttribute('href') === `#${id}`));
         });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('section[id]').forEach((s) => sectionObserver.observe(s));
+
+    /*==================== SCROLL REVEAL ====================*/
+    const finishReveal = (el) => {
+        // Drop the reveal attribute once shown so hover transforms work normally.
+        el.removeAttribute('data-reveal');
+        el.classList.remove('is-revealed');
+        el.style.removeProperty('--d');
+    };
+
+    const reveal = (el) => {
+        el.classList.add('is-revealed');
+        const delay = parseFloat(getComputedStyle(el).transitionDelay) * 1000 || 0;
+        setTimeout(() => finishReveal(el), 900 + delay);
+    };
+
+    const revealEls = $$('[data-reveal]');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(finishReveal);
+    } else {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                reveal(entry.target);
+                obs.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el) => revealObserver.observe(el));
     }
-    
-    // Hide menu
-    if(navClose && navMenu){
-        navClose.addEventListener('click', function(e) {
-            e.preventDefault();
-            console.log('Close clicked - removing show-menu class');
-            navMenu.classList.remove('show-menu');
-            console.log('Menu classes after close:', navMenu.className);
+
+    // Stagger cards in grids that don't declare their own reveal
+    const staggerGroup = (selector) => {
+        $$(selector).forEach((el, i) => {
+            if (el.hasAttribute('data-reveal')) return;
+            el.setAttribute('data-reveal', 'up');
+            el.style.setProperty('--d', `${(i % 3) * 90}ms`);
         });
+    };
+
+    /*==================== COUNTERS ====================*/
+    const animateCount = (el) => {
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const pad = parseInt(el.dataset.pad || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const start = performance.now();
+
+        const format = (v) => {
+            let s = v.toFixed(decimals);
+            if (pad && !decimals) s = s.padStart(pad, '0');
+            return s + suffix;
+        };
+
+        const step = (now) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = format(target * eased);
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const countObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                animateCount(entry.target);
+                obs.unobserve(entry.target);
+            });
+        }, { threshold: 0.6 });
+        $$('[data-count]').forEach((el) => countObserver.observe(el));
     }
-    
-    // Hide menu when clicking nav links
-    navLinks.forEach(function(link) {
-        link.addEventListener('click', function() {
-            if(navMenu) {
-                console.log('Nav link clicked - hiding menu');
-                navMenu.classList.remove('show-menu');
+
+    /*==================== TYPING EFFECT ====================*/
+    const typed = $('#typed');
+    if (typed && !reduceMotion) {
+        let words = [];
+        try { words = JSON.parse(typed.dataset.words); } catch (e) { words = []; }
+        if (words.length > 1) {
+            let w = 0;
+            let c = words[0].length;
+            let deleting = true;
+            const tick = () => {
+                const word = words[w];
+                c += deleting ? -1 : 1;
+                typed.textContent = word.slice(0, c);
+                let wait = deleting ? 45 : 85;
+                if (!deleting && c === word.length) { deleting = true; wait = 2000; }
+                else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; wait = 350; }
+                setTimeout(tick, wait);
+            };
+            setTimeout(tick, 2400);
+        }
+    }
+
+    /*==================== JOURNEY TABS ====================*/
+    const tabButtons = $$('.tabs__btn');
+    tabButtons.forEach((btn) => {
+        btn.setAttribute('aria-selected', String(btn.classList.contains('is-active')));
+        btn.addEventListener('click', () => {
+            tabButtons.forEach((b) => {
+                b.classList.toggle('is-active', b === btn);
+                b.setAttribute('aria-selected', String(b === btn));
+            });
+            $$('.tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === btn.dataset.tab));
+        });
+    });
+
+    /*==================== PROJECTS: LOAD MORE ====================*/
+    const INITIAL = 6;
+    const STEP = 3;
+    const projects = $$('#projects-grid .project');
+    const loadMore = $('#load-more');
+    const loadMoreLabel = loadMore?.querySelector('span');
+    let shown = Math.min(INITIAL, projects.length);
+
+    const renderProjects = (animateFrom = -1) => {
+        projects.forEach((p, i) => {
+            const visible = i < shown;
+            p.classList.toggle('is-hidden', !visible);
+            if (visible && animateFrom >= 0 && i >= animateFrom) {
+                finishReveal(p);
+                p.style.setProperty('--d', `${(i - animateFrom) * 90}ms`);
+                p.classList.remove('is-entering');
+                void p.offsetWidth; // restart animation
+                p.classList.add('is-entering');
             }
         });
+        if (!loadMore) return;
+        loadMore.hidden = projects.length <= INITIAL;
+        const allShown = shown >= projects.length;
+        loadMore.classList.toggle('is-less', allShown);
+        loadMoreLabel.textContent = allShown ? 'Show less' : `Load more projects (${projects.length - shown})`;
+    };
+
+    loadMore?.addEventListener('click', () => {
+        if (shown >= projects.length) {
+            shown = INITIAL;
+            renderProjects();
+            $('#projects').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        } else {
+            const from = shown;
+            shown = Math.min(shown + STEP, projects.length);
+            renderProjects(from);
+        }
     });
-}
 
-/*==================== SKILLS ====================*/
-const skillsContent = document.getElementsByClassName('skills__content'),
-    skillsHeader = document.querySelectorAll('.skills__header')
-function toggleSkills(){
-    let itemClass = this.parentNode.className
-
-    // Toggle only the clicked skill, don't close others
-    if(itemClass === 'skills__content skills__close'){
-        this.parentNode.className = 'skills__content skills__open'
+    // Initial project cards reveal with a stagger (only the visible ones)
+    staggerGroup('#projects-grid .project');
+    renderProjects();
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const projObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                reveal(entry.target);
+                obs.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        projects.forEach((p) => projObserver.observe(p));
     } else {
-        this.parentNode.className = 'skills__content skills__close'
-    }
-}
-skillsHeader.forEach((el) => {
-    el.addEventListener('click', toggleSkills)
-})
-
-/*==================== QUALIFICATION TABS ====================*/
-const tabs = document.querySelectorAll('[data-target]'),
-    tabContents = document.querySelectorAll('[data-content]')
-tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-        const target = document.querySelector(tab.dataset.target)
-
-        tabContents.forEach(tabContent => {
-            tabContent.classList.remove('qualification__active')
-        })
-        target.classList.add('qualification__active')
-
-        tabs.forEach(tab => {
-            tab.classList.remove('qualification__active')
-        })
-        tab.classList.add('qualification__active')
-    })
-})
-
-/*==================== CERTIFICATIONS ====================*/
-const certificationContent = document.getElementsByClassName('certification__content'),
-    certificationHeader = document.querySelectorAll('.certification__header')
-
-function toggleCertification(){
-    let itemClass = this.parentNode.className
-
-    for(i = 0; i < certificationContent.length; i++){
-        certificationContent[i].className = 'certification__content certification__close'
+        projects.forEach(finishReveal);
     }
 
-    if(itemClass === 'certification__content certification__close'){
-        this.parentNode.className = 'certification__content certification__open'
-    }
-}
+    /*==================== CARD SPOTLIGHT ====================*/
+    $$('.spotlight').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    });
 
-certificationHeader.forEach((el) => {
-    el.addEventListener('click', toggleCertification)
-})
+    /*==================== FOOTER YEAR ====================*/
+    const year = $('#year');
+    if (year) year.textContent = new Date().getFullYear();
 
-/*==================== SERVICES MODAL ====================*/
-const modalViews = document.querySelectorAll('.services__modal'),
-    modalBtns = document.querySelectorAll('.services__button'),
-    modalCloses = document.querySelectorAll('.services__modal-close')
-let modal = function(modalClick){
-    modalViews[modalClick].classList.add('active-modal')
-}
+    /*==================== CONTACT FORM (EmailJS) ====================*/
+    const form = $('#contact-form');
+    const status = $('#form-status');
+    const submitBtn = $('#submit-btn');
 
-modalBtns.forEach((modalBtn, i) => {
-    modalBtn.addEventListener('click', () => {
-        modal(i)
-    })
-})
+    const setStatus = (msg, type) => {
+        status.textContent = msg;
+        status.className = `form-status ${type ? `is-${type}` : ''}`;
+    };
 
-modalCloses.forEach((modalClose) => {
-    modalClose.addEventListener('click', () => {
-        modalViews.forEach((modalView) => {
-            modalView.classList.remove('active-modal')
-        })
-    })
-})
+    if (form) {
+        if (window.emailjs) emailjs.init('1N2vDZjN2lLcFeK9G');
 
-/*
-==================== PORTFOLIO SWIPER  ====================
-let swiperPortfolio = new Swiper('.portfolio__container', {
-    cssMode: true,
-    loop: true,
-    navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-    },
-    pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-    },
-    mousewheel: true,
-    keyboard: true,
-})
-*/
-
-/*
-==================== TESTIMONIAL ====================
-let swiperTestimonial = new Swiper('.testimonial__container', {
-    loop: true,
-    grabCursor: true,
-    spaceBetween: 48,
-    pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-        dynamicBullets: true,
-    },
-    breakpoints: {
-        568: {
-            slidesPerView: 2,
-        }
-    }
-})
-*/
-
-/*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
-const sections = document.querySelectorAll('section[id]')
-function scrollActive(){
-    const scrollY = window.pageYOffset
-    sections.forEach(current => {
-        const sectionHeight = current.offsetHeight
-        const sectionTop = current.offsetTop - 50
-        sectionId = current.getAttribute('id')
-        if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-            document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.add('active-link')
-        }else{
-            document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.remove('active-link')
-        }
-    })
-}
-window.addEventListener('scroll', scrollActive)
-
-/*==================== CHANGE BACKGROUND HEADER ====================*/
-function scrollHeader(){
-    const nav = document.getElementById('header')
-    if(this.scrollY >= 80) nav.classList.add('scroll-header'); else nav.classList.remove('scroll-header')
-}
-window.addEventListener('scroll', scrollHeader)
-
-/*==================== SHOW SCROLL UP ====================*/
-function scrollUp(){
-    const scrollUp = document.getElementById('scroll-up')
-    if(this.scrollY >= 560) scrollUp.classList.add('show-scroll'); else scrollUp.classList.remove('show-scroll')
-}
-window.addEventListener('scroll', scrollUp)
-
-/*==================== DARK LIGHT THEME ====================*/ 
-const themeButton = document.getElementById('theme-button')
-const darkTheme = 'dark-theme'
-const iconTheme = 'uil-sun'
-
-const selectedTheme = localStorage.getItem('selected-theme')
-const selectedIcon = localStorage.getItem('selected-icon')
-
-const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun'
-
-if(selectedTheme){
-    document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-    themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme)
-}
-
-themeButton.addEventListener('click', () => {
-    document.body.classList.toggle(darkTheme)
-    themeButton.classList.toggle(iconTheme)
-    localStorage.setItem('selected-theme', getCurrentTheme())
-    localStorage.setItem('selected-icon', getCurrentIcon())
-})
-
-/*==================== SCROLL REVEAL ANIMATION ====================*/
-
-/*==================== EMAILJS ====================*/
-// Initialize EmailJS when navigation is ready
-function initializeEmailJS() {
-    emailjs.init('1N2vDZjN2lLcFeK9G');
-    
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
-
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const project = document.getElementById('project').value;
-            const message = document.getElementById('message').value;
+            if (!window.emailjs) {
+                setStatus('Messaging is unavailable right now. Please email me directly.', 'error');
+                return;
+            }
+            submitBtn.classList.add('is-loading');
+            setStatus('Sending...', '');
 
             emailjs.send('service_wns7mgp', 'template_qu2k9lq', {
-                from_name: name,
-                from_email: email,
-                project: project,
-                message: message,
+                from_name: $('#name').value,
+                from_email: $('#email').value,
+                project: $('#project').value,
+                message: $('#message').value,
             })
-            .then(response => {
-                alert('Message sent successfully!');
-                contactForm.reset();
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Failed to send the message. Please try again later.');
-            });
+                .then(() => {
+                    setStatus('Thanks! Your message has been sent.', 'success');
+                    form.reset();
+                })
+                .catch((err) => {
+                    console.error('EmailJS error:', err);
+                    setStatus('Something went wrong. Please try again or email me directly.', 'error');
+                })
+                .finally(() => submitBtn.classList.remove('is-loading'));
         });
     }
-}
-
-// Initialize EmailJS after DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeEmailJS);
-} else {
-    initializeEmailJS();
-}
+})();

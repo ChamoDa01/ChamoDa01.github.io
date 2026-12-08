@@ -4,210 +4,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!--==================== UNICONS ====================-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
-
-    <!--==================== SWIPER CSS ====================-->
-    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-
-    <!--==================== CSS ====================-->
-    <link rel="stylesheet" href="assets/css/styles.css">
-
-    <!--==================== DEVICON CSS ====================-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-
-    <!--==================== EMAILJS ====================-->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
-    <script>
-        if (!localStorage.getItem('selected-theme')) {
-            localStorage.setItem('selected-theme', 'dark');
-        }
-        if (localStorage.getItem('selected-theme') === 'dark') {
-            document.documentElement.classList.add('dark-theme');
-        } 
-    </script>
+    <meta name="description"
+        content="Chamoda Pramudika - Computer Science & Engineering undergraduate at the University of Moratuwa. AI-powered systems, automation, and full-stack development.">
 
     <title>Chamoda Pramudika | Portfolio</title>
-    <link rel="icon" type="png" href="assets/img/title_icon.png">
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Theme + JS flag (runs before paint to avoid a flash) -->
+    <script>
+        (function () {
+            var theme = 'dark';
+            try { theme = localStorage.getItem('selected-theme') || 'dark'; } catch (e) { }
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=2.4">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0CF54QV2L"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J0CF54QV2L');
+    </script>
 </head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J0CF54QV2L"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-J0CF54QV2L');
-</script>
-
 <body>
+    <!-- Scroll progress -->
+    <div class="progress" id="progress"></div>
+
+    <!-- Background decoration -->
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb--1"></span>
+        <span class="orb orb--2"></span>
+    </div>
+
     <!--==================== HEADER ====================-->
     <header class="header" id="header">
         <nav class="nav container">
-            <a href="#" class="nav__logo">Chamoda Pramudika</a>
+            <a href="#home" class="nav__logo">
+                <img src="assets/img/logo.svg" alt="" class="nav__logo-mark" width="36" height="36">
+                <span class="nav__logo-text">Chamoda<span>.</span></span>
+            </a>
+
             <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list grid">
-                    <li class="nav__item">
-                        <a href="#home" class="nav__link active-link">
-                            <i class="uil uil-estate nav__icon"></i> Home
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#about" class="nav__link">
-                            <i class="uil uil-user nav__icon"></i> About
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#skills" class="nav__link">
-                            <i class="uil uil-file-alt nav__icon"></i> Skills
-                        </a>
-                    </li>
-                    <!-- Services
-                    <li class="nav__item">
-                        <a href="#services" class="nav__link">
-                            <i class="uil uil-briefcase-alt nav__icon"></i> Services
-                        </a>
-                    </li>
-                    -->
-                    <li class="nav__item">
-                        <a href="#projects" class="nav__link">
-                            <i class="uil uil-scenery nav__icon"></i> Projects
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#contact" class="nav__link">
-                            <i class="uil uil-message nav__icon"></i> Contact Me
-                        </a>
-                    </li>
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link active-link">Home</a></li>
+                    <li><a href="#about" class="nav__link">About</a></li>
+                    <li><a href="#skills" class="nav__link">Skills</a></li>
+                    <li><a href="#journey" class="nav__link">Journey</a></li>
+                    <li><a href="#projects" class="nav__link">Projects</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
                 </ul>
-                <i class="uil uil-times nav__close" id="nav-close"></i>
             </div>
-            <div class="nav__btns">
-                <i class="uil uil-moon change-theme" id="theme-button"></i>
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class="uil uil-apps"></i>
-                </div>
+
+            <div class="nav__actions">
+                <button class="icon-btn" id="theme-button" aria-label="Toggle theme">
+                    <i class="uil uil-sun theme-icon--light"></i>
+                    <i class="uil uil-moon theme-icon--dark"></i>
+                </button>
+                <a href="assets/pdf/Chamoda_Pramudika_CV.pdf" download="Chamoda_Pramudika_CV.pdf"
+                    class="btn btn--primary btn--sm nav__cv">
+                    <span>Resume</span><i class="uil uil-arrow-down"></i>
+                </a>
+                <button class="icon-btn nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                    <i class="uil uil-bars nav__toggle-open"></i>
+                    <i class="uil uil-times nav__toggle-close"></i>
+                </button>
             </div>
         </nav>
     </header>
 
-    <!--==================== MAIN ====================-->
-    <main class="main">
+    <main>
         <!--==================== HOME ====================-->
-        <section class="home section" id="home">
-            <div class="home__container container grid">
-                <div class="home__content grid">
-                    <div class="home__social">
+        <section class="hero" id="home">
+            <div class="hero__grid-bg" aria-hidden="true"></div>
+            <div class="hero__container container">
+                <div class="hero__content">
+                    <span class="status-pill" data-reveal="up">
+                        <span class="status-pill__dot"></span> Open to opportunities
+                    </span>
+
+                    <h1 class="hero__title" data-reveal="up" style="--d: 80ms">
+                        Hi, I'm <span class="text-gradient">Chamoda Pramudika</span>
+                    </h1>
+
+                    <p class="hero__role" data-reveal="up" style="--d: 160ms">
+                        I build <span class="typed" id="typed"
+                            data-words='["AI-powered systems", "automation workflows", "full-stack web apps", "scalable backends"]'>AI-powered
+                            systems</span><span class="typed__caret" aria-hidden="true"></span>
+                    </p>
+
+                    <p class="hero__description" data-reveal="up" style="--d: 240ms">
+                        Computer Science &amp; Engineering undergraduate at the University of Moratuwa. I work across
+                        full-stack development, backend services, and LLM-driven automation, from multi-agent
+                        workflows and MCP servers to real-time web apps.
+                    </p>
+
+                    <div class="hero__buttons" data-reveal="up" style="--d: 320ms">
+                        <a href="#projects" class="btn btn--primary">
+                            <span>View my work</span><i class="uil uil-arrow-right"></i>
+                        </a>
+                        <a href="assets/pdf/Chamoda_Pramudika_CV.pdf" download="Chamoda_Pramudika_CV.pdf"
+                            class="btn btn--ghost">
+                            <span>Download CV</span><i class="uil uil-import"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero__socials" data-reveal="up" style="--d: 400ms">
                         <a href="https://www.linkedin.com/in/chamoda-pramudika-86a08a304/" target="_blank"
-                            class="home__social-icon">
-                            <i class="uil uil-linkedin-alt"></i>
-                        </a>
-                        <a href="https://github.com/ChamoDa01/" target="_blank" class="home__social-icon">
-                            <i class="uil uil-github-alt"></i>
-                        </a>
-                    </div>
-                    <div class="home__img">
-                        <svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg"
-                            xmlns:xlink="http://www.w3.org/1999/xlink">
-                            <mask id="mask0" mask-type="alpha">
-                                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
-                                    130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
-                                    97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 
-                                    0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                            </mask>
-                            <g mask="url(#mask0)">
-                                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
-                                    165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
-                                    129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
-                                    -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                                <image class="home__blob-img" x="12" y="18" xlink:href="assets/img/perfil.png" />
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="home__data">
-                        <h1 class="home__title">Hi, I'm Chamoda Pramudika</h1>
-                        <h3 class="home__subtitle">CSE Undergraduate | University of Moratuwa</h3>
-                        <p class="home__description">I’m a Computer Science and Engineering undergraduate at the
-                            University of Moratuwa, interested in AI-powered systems, automation, and scalable backend
-                            development. I build full-stack applications, backend services, and LLM-driven automation,
-                            from multi-agent workflows and MCP servers to real-time web apps. Explore my projects,
-                            skills, and experience below!</p>
-                        <a href="#contact" class="button button--flex">
-                            Contact Me <i class="uil uil-message button__icon"></i>
-                        </a>
+                            rel="noopener" class="social" aria-label="LinkedIn"><i class="uil uil-linkedin-alt"></i></a>
+                        <a href="https://github.com/ChamoDa01/" target="_blank" rel="noopener" class="social"
+                            aria-label="GitHub"><i class="uil uil-github-alt"></i></a>
+                        <a href="mailto:chamoda.22@cse.mrt.ac.lk" class="social" aria-label="Email"><i
+                                class="uil uil-envelope"></i></a>
                     </div>
                 </div>
-                <!-- <div class="home__scroll">
-                    <a href="#about" class="home__scroll-button button--flex">
-                        <i class="uil uil-mouse-alt home__scroll-mouse"></i>
-                        <span class="home__scroll-name">Scroll down</span>
-                        <i class="uil uil-arrow-down home__scroll-arrow"></i>
-                    </a>
-                </div> -->
+
+                <div class="hero__visual" data-reveal="zoom" style="--d: 200ms">
+                    <div class="hero__photo-wrap">
+                        <div class="hero__ring" aria-hidden="true"></div>
+                        <img src="assets/img/about.webp" alt="Chamoda Pramudika" class="hero__photo">
+                    </div>
+                    <div class="float-chip float-chip--1">
+                        <i class="uil uil-graduation-cap"></i>
+                        <div><strong>CSE @ UoM</strong><small>CGPA 3.50</small></div>
+                    </div>
+                    <div class="float-chip float-chip--2">
+                        <i class="uil uil-briefcase-alt"></i>
+                        <div><strong>SE Intern</strong><small>CodeGen International</small></div>
+                    </div>
+                    <div class="float-chip float-chip--3">
+                        <i class="uil uil-robot"></i>
+                        <div><strong>AI &amp; Automation</strong><small>LLMs · Agents · MCP</small></div>
+                    </div>
+                </div>
             </div>
+
+            <a href="#about" class="hero__scroll" aria-label="Scroll down">
+                <span class="hero__mouse"><span></span></span>
+            </a>
         </section>
 
+        <!--==================== TECH MARQUEE ====================-->
+        <div class="marquee" aria-label="Technologies I use">
+            <div class="marquee__track">
+                <div class="marquee__group">
+                    <span><i class="devicon-python-plain colored"></i>Python</span>
+                    <span><i class="devicon-typescript-plain colored"></i>TypeScript</span>
+                    <span><i class="devicon-react-original colored"></i>React</span>
+                    <span><i class="devicon-nextjs-plain"></i>Next.js</span>
+                    <span><i class="devicon-angularjs-plain colored"></i>Angular</span>
+                    <span><i class="devicon-spring-plain colored"></i>Spring Boot</span>
+                    <span><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+                    <span><i class="devicon-fastapi-plain colored"></i>FastAPI</span>
+                    <span><i class="devicon-pytorch-original colored"></i>PyTorch</span>
+                    <span><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+                    <span><i class="devicon-mongodb-plain colored"></i>MongoDB</span>
+                    <span><i class="devicon-docker-plain colored"></i>Docker</span>
+                </div>
+                <div class="marquee__group" aria-hidden="true">
+                    <span><i class="devicon-python-plain colored"></i>Python</span>
+                    <span><i class="devicon-typescript-plain colored"></i>TypeScript</span>
+                    <span><i class="devicon-react-original colored"></i>React</span>
+                    <span><i class="devicon-nextjs-plain"></i>Next.js</span>
+                    <span><i class="devicon-angularjs-plain colored"></i>Angular</span>
+                    <span><i class="devicon-spring-plain colored"></i>Spring Boot</span>
+                    <span><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+                    <span><i class="devicon-fastapi-plain colored"></i>FastAPI</span>
+                    <span><i class="devicon-pytorch-original colored"></i>PyTorch</span>
+                    <span><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+                    <span><i class="devicon-mongodb-plain colored"></i>MongoDB</span>
+                    <span><i class="devicon-docker-plain colored"></i>Docker</span>
+                </div>
+            </div>
+        </div>
+
         <!--==================== ABOUT ====================-->
-        <section class="about section" id="about">
-            <h2 class="section__title">About Me</h2>
-            <span class="section__subtitle">My Introduction</span>
-            <div class="about__container container grid">
-                <img src="assets/img/about.jpeg" alt="" class="about__img">
-                <div class="about__data">
-                    <p class="about__description">I’m a Computer Science and Engineering undergraduate at the
-                        University of Moratuwa (CGPA 3.50) with experience in full-stack development, backend services,
-                        workflow automation, and LLM integrations. During my internship with the R&amp;D team at
-                        CodeGen International, I built product features with Angular, Spring Boot, and Keycloak, and
-                        AI-driven automation using LLMs, MCP servers, multi-agent systems, and n8n. I’m currently
-                        working on my final year research in resource-efficient chest CT classification.</p>
-                    <div class="about__info">
-                        <div>
-                            <span class="about__info-title">06</span>
-                            <span class="about__info-name">Months <br> internship</span>
+        <section class="section" id="about">
+            <div class="container">
+                <header class="section__head" data-reveal="up">
+                    <span class="eyebrow">01 · About</span>
+                    <h2 class="section__title">Get to know me</h2>
+                </header>
+
+                <div class="about">
+                    <div class="about__media" data-reveal="right">
+                        <div class="about__frame">
+                            <img src="assets/img/perfil.webp" alt="Chamoda Pramudika" class="about__img">
                         </div>
-                        <div>
-                            <span class="about__info-title">08+</span>
-                            <span class="about__info-name">Completed <br> projects</span>
-                        </div>
-                        <div>
-                            <span class="about__info-title">01</span>
-                            <span class="about__info-name">Company <br> worked</span>
+                        <div class="about__badge">
+                            <i class="uil uil-map-marker"></i> Ambalangoda, Sri Lanka
                         </div>
                     </div>
-                    <div class="about__buttons">
-                        <a download="Chamoda_Pramudika_CV.pdf" href="assets/pdf/Chamoda_Pramudika_CV.pdf" class="button button--flex">
-                            Download CV <i class="uil uil-download-alt button__icon"></i>
-                        </a>
+
+                    <div class="about__body">
+                        <p class="about__text" data-reveal="up">
+                            I’m a Computer Science and Engineering undergraduate at the <strong>University of
+                                Moratuwa</strong> with interests in AI-powered systems, automation, and scalable backend
+                            development, backed by a strong foundation in mathematics and engineering.
+                        </p>
+                        <p class="about__text" data-reveal="up" style="--d: 80ms">
+                            During my internship with the R&amp;D team at <strong>CodeGen International</strong>, I
+                            built product features with Angular, Spring Boot, and Keycloak, and AI-driven automation
+                            using LLMs, MCP servers, multi-agent systems, and n8n. I’m currently working on my final
+                            year research in resource-efficient chest CT classification.
+                        </p>
+
+                        <div class="stats">
+                            <div class="stat card" data-reveal="up" style="--d: 120ms">
+                                <span class="stat__num" data-count="6" data-pad="2">06</span>
+                                <span class="stat__label">Months internship</span>
+                            </div>
+                            <div class="stat card" data-reveal="up" style="--d: 200ms">
+                                <span class="stat__num" data-count="8" data-pad="2" data-suffix="+">08+</span>
+                                <span class="stat__label">Completed projects</span>
+                            </div>
+                            <div class="stat card" data-reveal="up" style="--d: 280ms">
+                                <span class="stat__num" data-count="3.5" data-decimals="2">3.50</span>
+                                <span class="stat__label">Current CGPA</span>
+                            </div>
+                        </div>
+
+                        <div class="about__buttons" data-reveal="up" style="--d: 320ms">
+                            <a href="assets/pdf/Chamoda_Pramudika_CV.pdf" download="Chamoda_Pramudika_CV.pdf"
+                                class="btn btn--primary">
+                                <span>Download CV</span><i class="uil uil-import"></i>
+                            </a>
+                            <a href="#contact" class="btn btn--ghost">
+                                <span>Let’s talk</span><i class="uil uil-message"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!--==================== SKILLS ====================-->
-        <section class="skills section" id="skills">
-            <h2 class="section__title">Skills</h2>
-            <span class="section__subtitle">My technical level</span>
-            <div class="skills__container container">
-                <div class="skills__content skills__close">
-                    <div class="skills__header">
-                        <i class="uil uil-brackets-curly skills__icon"></i>
-                        <div>
-                            <h1 class="skills__title">Full-Stack Web Development</h1>
-                            <span class="skills__subtitle">React.js, Next.js, Angular, Node.js, Spring Boot, FastAPI</span>
+        <section class="section" id="skills">
+            <div class="container">
+                <header class="section__head" data-reveal="up">
+                    <span class="eyebrow">02 · Skills</span>
+                    <h2 class="section__title">What I work with</h2>
+                    <p class="section__subtitle">A toolkit shaped by internships, research, and building things end
+                        to end.</p>
+                </header>
+
+                <div class="skills">
+                    <article class="skill card spotlight" data-reveal="up">
+                        <div class="skill__head">
+                            <span class="skill__icon"><i class="uil uil-brackets-curly"></i></span>
+                            <h3 class="skill__title">Full-Stack Web Development</h3>
                         </div>
-                        <i class="uil uil-angle-down skills__arrow"></i>
-                    </div>
-                    <div class="skills__list">
-                        <p class="skills__description">
-                            I build full-stack web applications from responsive frontends to scalable backend services.
-                            I’ve developed products with React.js, Next.js, and Angular, and backends and microservices
-                            with Node.js/Express.js, Spring Boot, and FastAPI, including REST APIs, real-time features
-                            with WebSockets, and secure authentication using Keycloak, JWT, and Google OAuth.
+                        <p class="skill__text">Responsive frontends with React, Next.js, and Angular, and backends and
+                            microservices with Node.js/Express, Spring Boot, and FastAPI, including REST APIs,
+                            real-time features with WebSockets, and secure auth with Keycloak, JWT, and Google OAuth.
                         </p>
-                        <div class="skills__icons">
+                        <div class="skill__icons">
                             <i class="devicon-javascript-plain colored" title="JavaScript"></i>
                             <i class="devicon-typescript-plain colored" title="TypeScript"></i>
                             <i class="devicon-react-original colored" title="React.js"></i>
@@ -221,93 +294,61 @@
                             <i class="devicon-redux-original colored" title="Redux"></i>
                             <i class="devicon-socketio-original" title="Socket.IO"></i>
                         </div>
-                        <div class="skills__tags">
-                            <span class="skills__tag">REST APIs</span>
-                            <span class="skills__tag">WebSockets</span>
-                            <span class="skills__tag">Keycloak</span>
-                            <span class="skills__tag">OAuth / JWT</span>
+                        <div class="tags">
+                            <span class="tag">REST APIs</span><span class="tag">WebSockets</span>
+                            <span class="tag">Keycloak</span><span class="tag">OAuth / JWT</span>
                         </div>
-                    </div>
-                </div>
-                <div class="skills__content skills__close">
-                    <div class="skills__header">
-                        <i class="uil uil-robot skills__icon"></i>
-                        <div>
-                            <h1 class="skills__title">AI &amp; Automation</h1>
-                            <span class="skills__subtitle">LLM Integration, AI Agents, MCP Servers, n8n</span>
+                    </article>
+
+                    <article class="skill card spotlight" data-reveal="up" style="--d: 100ms">
+                        <div class="skill__head">
+                            <span class="skill__icon"><i class="uil uil-robot"></i></span>
+                            <h3 class="skill__title">AI &amp; Automation</h3>
                         </div>
-                        <i class="uil uil-angle-down skills__arrow"></i>
-                    </div>
-                    <div class="skills__list">
-                        <p class="skills__description">
-                            I design AI-driven automation solutions that connect LLMs with real business workflows.
-                            My work includes LLM integrations, multi-agent systems, MCP servers, and n8n workflows, along
-                            with web scraping and third-party API integrations (Zapier, Pipedrive, Odoo, Meta APIs) for
-                            lead generation and marketing automation.
-                        </p>
-                        <div class="skills__icons">
+                        <p class="skill__text">AI-driven automation that connects LLMs with real business workflows:
+                            LLM integrations, multi-agent systems, MCP servers, and n8n workflows, plus web scraping and
+                            third-party API integrations (Zapier, Pipedrive, Odoo, Meta APIs).</p>
+                        <div class="skill__icons">
                             <i class="devicon-python-plain colored" title="Python"></i>
                             <i class="devicon-typescript-plain colored" title="TypeScript"></i>
                         </div>
-                        <div class="skills__tags">
-                            <span class="skills__tag">LLM Integration</span>
-                            <span class="skills__tag">AI Agents</span>
-                            <span class="skills__tag">Multi-Agent Systems</span>
-                            <span class="skills__tag">MCP Servers</span>
-                            <span class="skills__tag">n8n</span>
-                            <span class="skills__tag">LangChain</span>
-                            <span class="skills__tag">LangGraph</span>
-                            <span class="skills__tag">Web Scraping</span>
+                        <div class="tags">
+                            <span class="tag">LLM Integration</span><span class="tag">AI Agents</span>
+                            <span class="tag">Multi-Agent Systems</span><span class="tag">MCP Servers</span>
+                            <span class="tag">n8n</span><span class="tag">LangChain</span>
+                            <span class="tag">LangGraph</span><span class="tag">Web Scraping</span>
                         </div>
-                    </div>
-                </div>
-                <div class="skills__content skills__close">
-                    <div class="skills__header">
-                        <i class="uil uil-brain skills__icon"></i>
-                        <div>
-                            <h1 class="skills__title">Machine Learning &amp; Deep Learning</h1>
-                            <span class="skills__subtitle">Python, PyTorch, TensorFlow, Computer Vision</span>
+                    </article>
+
+                    <article class="skill card spotlight" data-reveal="up">
+                        <div class="skill__head">
+                            <span class="skill__icon"><i class="uil uil-brain"></i></span>
+                            <h3 class="skill__title">Machine Learning &amp; Deep Learning</h3>
                         </div>
-                        <i class="uil uil-angle-down skills__arrow"></i>
-                    </div>
-                    <div class="skills__list">
-                        <p class="skills__description">
-                            I have a solid foundation in supervised and unsupervised learning, neural networks, and
-                            computer vision. For my final year project I’m building a resource-efficient chest CT
-                            multi-abnormality classification pipeline with PyTorch, using pretrained vision encoders,
-                            study-level aggregation, and domain adaptation techniques.
-                        </p>
-                        <div class="skills__icons">
+                        <p class="skill__text">A solid foundation in supervised and unsupervised learning, neural
+                            networks, and computer vision, now applied to a chest CT multi-abnormality classification
+                            pipeline using pretrained vision encoders and domain adaptation.</p>
+                        <div class="skill__icons">
                             <i class="devicon-python-plain colored" title="Python"></i>
                             <i class="devicon-pytorch-original colored" title="PyTorch"></i>
                             <i class="devicon-tensorflow-original colored" title="TensorFlow"></i>
                             <i class="devicon-numpy-plain colored" title="NumPy"></i>
                             <i class="devicon-pandas-plain colored" title="Pandas"></i>
                         </div>
-                        <div class="skills__tags">
-                            <span class="skills__tag">Computer Vision</span>
-                            <span class="skills__tag">Multi-Label Classification</span>
-                            <span class="skills__tag">Transfer Learning</span>
-                            <span class="skills__tag">Domain Adaptation</span>
+                        <div class="tags">
+                            <span class="tag">Computer Vision</span><span class="tag">Multi-Label Classification</span>
+                            <span class="tag">Transfer Learning</span><span class="tag">Domain Adaptation</span>
                         </div>
-                    </div>
-                </div>
-                <div class="skills__content skills__close">
-                    <div class="skills__header">
-                        <i class="uil uil-database skills__icon"></i>
-                        <div>
-                            <h1 class="skills__title">Languages, Databases &amp; Tools</h1>
-                            <span class="skills__subtitle">Java, C++, SQL, MongoDB, PostgreSQL, Docker, Git</span>
+                    </article>
+
+                    <article class="skill card spotlight" data-reveal="up" style="--d: 100ms">
+                        <div class="skill__head">
+                            <span class="skill__icon"><i class="uil uil-database"></i></span>
+                            <h3 class="skill__title">Languages, Databases &amp; Tools</h3>
                         </div>
-                        <i class="uil uil-angle-down skills__arrow"></i>
-                    </div>
-                    <div class="skills__list">
-                        <p class="skills__description">
-                            Beyond the web stack, I program in Java, C++, Python, and SQL, and work with both relational
-                            and NoSQL databases. I use Docker, Git/GitHub, and Jira in day-to-day development and team
-                            collaboration.
-                        </p>
-                        <div class="skills__icons">
+                        <p class="skill__text">Java, C++, Python, and SQL; relational and NoSQL databases; and Docker,
+                            Git/GitHub, and Jira for day-to-day development and team collaboration.</p>
+                        <div class="skill__icons">
                             <i class="devicon-java-plain colored" title="Java"></i>
                             <i class="devicon-cplusplus-plain colored" title="C++"></i>
                             <i class="devicon-mysql-plain colored" title="MySQL"></i>
@@ -318,79 +359,48 @@
                             <i class="devicon-github-original" title="GitHub"></i>
                             <i class="devicon-jira-plain colored" title="Jira"></i>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!--==================== QUALIFICATION ====================-->
-        <section class="qualification section">
-            <h2 class="section__title">Qualification</h2>
-            <span class="section__subtitle">My personal journey</span>
-            <div class="qualification__container container">
-                <div class="qualification__tabs">
-                    <div class="qualification__button button--flex qualification__active" data-target="#education">
-                        <i class="uil uil-graduation-cap qualification__icon"></i> Education
-                    </div>
-                    <div class="qualification__button button--flex" data-target="#work">
-                        <i class="uil uil-briefcase-alt qualification__icon"></i> Work
-                    </div>
-                    <div class="qualification__button button--flex" data-target="#certifications">
-                        <i class="uil uil-award qualification__icon"></i> Certifications
-                    </div>
+        <!--==================== JOURNEY ====================-->
+        <section class="section" id="journey">
+            <div class="container">
+                <header class="section__head" data-reveal="up">
+                    <span class="eyebrow">03 · Journey</span>
+                    <h2 class="section__title">Experience &amp; education</h2>
+                </header>
+
+                <div class="tabs" role="tablist" data-reveal="up">
+                    <button class="tabs__btn is-active" role="tab" data-tab="experience">
+                        <i class="uil uil-briefcase-alt"></i><span>Experience</span>
+                    </button>
+                    <button class="tabs__btn" role="tab" data-tab="education">
+                        <i class="uil uil-graduation-cap"></i><span>Education</span>
+                    </button>
+                    <button class="tabs__btn" role="tab" data-tab="certifications">
+                        <i class="uil uil-award"></i><span>Certifications</span>
+                    </button>
                 </div>
-                <div class="qualification__sections">
-                    <!--==================== QUALIFICATION CONTENT 1 ====================-->
-                    <div class="qualification__content qualification__active" data-content id="education">
-                        <!--==================== QUALIFICATION 1 ====================-->
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title">BSc Eng (Hons) in Computer Science &amp; Engineering</h3>
-                                <span class="qualification__subtitle">University of Moratuwa • CGPA 3.50</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2023 - Present
+
+                <!-- Experience -->
+                <div class="tab-panel is-active" id="experience" role="tabpanel">
+                    <ol class="timeline">
+                        <li class="timeline__item" data-reveal="up">
+                            <span class="timeline__dot"></span>
+                            <article class="timeline__card card">
+                                <div class="timeline__top">
+                                    <div>
+                                        <h3 class="timeline__title">Software Engineering Intern</h3>
+                                        <p class="timeline__org">CodeGen International · R&amp;D Team</p>
+                                    </div>
+                                    <span class="date-pill"><i class="uil uil-calendar-alt"></i>Dec 2025 – Jun
+                                        2026</span>
                                 </div>
-                            </div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                        </div>
-                        <!--==================== QUALIFICATION 2 ====================-->
-                        <div class="qualification__data">
-                            <div></div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                            <div>
-                                <h3 class="qualification__title">G.C.E. A/L (2021) &amp; O/L (2018)</h3>
-                                <span class="qualification__subtitle">Sri Devananda College, Ambalangoda</span>
-                                <ul class="qualification__list">
-                                    <li>A/L 2021: 3A | Island Rank 70</li>
-                                    <li>O/L 2018: 9A</li>
-                                </ul>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2012 - 2021
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--==================== QUALIFICATION CONTENT 2 ====================-->
-                    <div class="qualification__content" data-content id="work">
-                        <!--==================== WORK 1 ====================-->
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title">Software Engineering Intern</h3>
-                                <span class="qualification__subtitle">CodeGen International • R&amp;D Team</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    Dec 2025 - Jun 2026
-                                </div>
-                                <ul class="qualification__list">
-                                    <li>Developed and enhanced product features using Angular, Spring Boot, and Keycloak.</li>
+                                <ul class="timeline__list">
+                                    <li>Developed and enhanced product features using Angular, Spring Boot, and
+                                        Keycloak.</li>
                                     <li>Built AI-driven automation solutions involving LLM integrations, MCP servers,
                                         multi-agent systems, and n8n workflows.</li>
                                     <li>Developed web scraping solutions and integrated third-party APIs to support
@@ -398,692 +408,513 @@
                                     <li>Collaborated with business and marketing teams to improve lead generation and
                                         WhatsApp marketing workflows using Zapier, Pipedrive, Odoo, and Meta APIs.</li>
                                 </ul>
-                                <a href="https://drive.google.com/file/d/1F0NH2fph1xXaUmZNb7_UI-jIwXtNChP0/view?usp=sharing"
-                                    target="_blank" rel="noopener" class="qualification__link">Service Letter</a>
-                            </div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                        </div>
-                        <!--==================== WORK 2 ====================-->
-                        <div class="qualification__data">
-                            <div></div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                            </div>
-                            <div>
-                                <h3 class="qualification__title">Graphic Designer</h3>
-                                <span class="qualification__subtitle">IET on Campus, University of Moratuwa</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-users-alt"></i>
-                                    Extracurricular
+                                <div class="timeline__foot">
+                                    <div class="tags">
+                                        <span class="tag">Angular</span><span class="tag">Spring Boot</span>
+                                        <span class="tag">Keycloak</span><span class="tag">LLMs</span>
+                                        <span class="tag">MCP</span><span class="tag">n8n</span>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/1F0NH2fph1xXaUmZNb7_UI-jIwXtNChP0/view?usp=sharing"
+                                        target="_blank" rel="noopener" class="link-arrow">
+                                        Service letter <i class="uil uil-external-link-alt"></i>
+                                    </a>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--==================== QUALIFICATION CONTENT 3 ====================-->
-                    <div class="qualification__content" data-content id="certifications">
-                        <div class="certifications__container">
-                            <!--==================== CERTIFICATION 1 ====================-->
-                            <div class="certification__content certification__close">
-                                <div class="certification__header">
-                                    <img src="assets/img/Amazon_Web_Services.png" alt="AWS Badge"
-                                        class="certification__icon">
+                            </article>
+                        </li>
+                        <li class="timeline__item" data-reveal="up" style="--d: 100ms">
+                            <span class="timeline__dot"></span>
+                            <article class="timeline__card card">
+                                <div class="timeline__top">
                                     <div>
-                                        <h1 class="certification__title">AWS Educate</h1>
-                                        <span class="certification__subtitle">Amazon Web Services • Apr 2025</span>
+                                        <h3 class="timeline__title">Graphic Designer</h3>
+                                        <p class="timeline__org">IET on Campus · University of Moratuwa</p>
                                     </div>
-                                    <i class="uil uil-angle-down certification__arrow"></i>
+                                    <span class="date-pill"><i class="uil uil-users-alt"></i>Extracurricular</span>
                                 </div>
-                                <div class="certification__details">
-                                    <div class="certification__info">
-                                        <div class="certification__data">
-                                            <p class="certification__description">
-                                                Completed multiple AWS Educate courses covering essential cloud
-                                                computing concepts, web development, storage solutions, serverless
-                                                architecture, and generative AI.
-                                            </p>
-                                            <div class="certification__badges-list">
-                                                <ul>
-                                                    <li>AWS Educate Web Builder</li>
-                                                    <li>AWS Educate Introduction to Cloud 101</li>
-                                                    <li>AWS Educate Getting Started with Storage</li>
-                                                    <li>AWS Educate Getting Started with Serverless</li>
-                                                    <li>AWS Educate Introduction to Generative AI</li>
-                                                </ul>
-                                            </div>
-                                            <div class="certification__skills">
-                                                <span class="certification__skill">AWS Cloud</span>
-                                                <span class="certification__skill">Web Development</span>
-                                                <span class="certification__skill">Cloud Storage</span>
-                                                <span class="certification__skill">Serverless Computing</span>
-                                                <span class="certification__skill">Generative AI</span>
-                                            </div>
-                                        </div>
-                                        <div class="certification__badge">
-                                            <img src="assets/img/aws-badges/aws-educate-web-builder.png"
-                                                alt="AWS Web Builder" class="certification__badge-img">
-                                            <img src="assets/img/aws-badges/aws-educate-introduction-to-cloud-101.png"
-                                                alt="AWS Introduction to Cloud 101" class="certification__badge-img">
-                                            <img src="assets/img/aws-badges/aws-educate-getting-started-with-storage.png"
-                                                alt="AWS Getting Started with Storage" class="certification__badge-img">
-                                            <img src="assets/img/aws-badges/aws-educate-getting-started-with-serverless.png"
-                                                alt="AWS Getting Started with Serverless"
-                                                class="certification__badge-img">
-                                            <img src="assets/img/aws-badges/aws-educate-introduction-to-generative-ai.png"
-                                                alt="AWS Introduction to Generative AI"
-                                                class="certification__badge-img">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--==================== CERTIFICATION 2 ====================-->
-                            <div class="certification__content certification__close">
-                                <div class="certification__header">
-                                    <img src="assets/img/DeepLearning-AI.png" alt="DeepLearning.AI Logo" class="certification__icon">
+                            </article>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Education -->
+                <div class="tab-panel" id="education" role="tabpanel">
+                    <ol class="timeline">
+                        <li class="timeline__item">
+                            <span class="timeline__dot"></span>
+                            <article class="timeline__card card">
+                                <div class="timeline__top">
                                     <div>
-                                        <h1 class="certification__title">DeepLearning.AI | Stanford Online</h1>
-                                        <span class="certification__subtitle">Coursera • Jul 2025</span>
+                                        <h3 class="timeline__title">BSc Eng (Hons) in Computer Science &amp;
+                                            Engineering</h3>
+                                        <p class="timeline__org">University of Moratuwa</p>
                                     </div>
-                                    <i class="uil uil-angle-down certification__arrow"></i>
+                                    <span class="date-pill"><i class="uil uil-calendar-alt"></i>2023 – Present</span>
                                 </div>
-                                <div class="certification__details">
-                                    <div class="certification__info">
-                                        <div class="certification__data">
-                                            <p class="certification__description">
-                                                Completed the Machine Learning Specialization by DeepLearning.AI and Stanford Online,
-                                                which includes courses on supervised learning, neural networks, and advanced algorithms for real-world applications.
-                                            </p>
-                                            <div class="certification__badges-list">
-                                                <ul>
-                                                    <li>Supervised Machine Learning: Regression and Classification</li>
-                                                    <li>Advanced Learning Algorithms</li>
-                                                    <li>Unsupervised Learning, Recommenders, Reinforcement Learning</li>
-                                                </ul>
-                                            </div>
-                                            <div class="certification__skills">
-                                                <span class="certification__skill">Machine Learning</span>
-                                                <span class="certification__skill">Neural Networks</span>
-                                                <span class="certification__skill">Recommender Systems</span>
-                                                <span class="certification__skill">Reinforcement Learning</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--==================== CERTIFICATION 3 ====================-->
-                            <div class="certification__content certification__close">
-                                <div class="certification__header">
-                                    <img src="assets/img/kaggle-logo.png" alt="Kaggle Logo" class="certification__icon">
+                                <ul class="timeline__list">
+                                    <li>CGPA: 3.50</li>
+                                    <li>Final year project: Resource-efficient multi-abnormality chest CT
+                                        classification.</li>
+                                </ul>
+                            </article>
+                        </li>
+                        <li class="timeline__item">
+                            <span class="timeline__dot"></span>
+                            <article class="timeline__card card">
+                                <div class="timeline__top">
                                     <div>
-                                        <h1 class="certification__title">Kaggle Learn</h1>
-                                        <span class="certification__subtitle">Kaggle • Jul 2025</span>
+                                        <h3 class="timeline__title">G.C.E. Advanced &amp; Ordinary Level</h3>
+                                        <p class="timeline__org">Sri Devananda College, Ambalangoda</p>
                                     </div>
-                                    <i class="uil uil-angle-down certification__arrow"></i>
+                                    <span class="date-pill"><i class="uil uil-calendar-alt"></i>2012 – 2021</span>
                                 </div>
-                                <div class="certification__details">
-                                    <div class="certification__info">
-                                        <div class="certification__data">
-                                            <p class="certification__description">
-                                                Completed multiple Kaggle Learn courses focusing on machine learning and
-                                                deep learning fundamentals.
-                                            </p>
-                                            <div class="certification__badges-list">
-                                                <ul>
-                                                    <li>Intro to Machine Learning</li>
-                                                    <li>Intermediate Machine Learning</li>
-                                                    <li>Intro to Deep Learning</li>
-                                                    <li>Computer Vision</li>
-                                                </ul>
-                                            </div>
-                                            <div class="certification__skills">
-                                                <span class="certification__skill">Machine Learning</span>
-                                                <span class="certification__skill">Deep Learning</span>
-                                                <span class="certification__skill">Computer Vision</span>
-                                            </div>
-                                        </div>
-                                    </div>
+                                <ul class="timeline__list">
+                                    <li>A/L 2021: 3A · Island Rank 70</li>
+                                    <li>O/L 2018: 9A</li>
+                                </ul>
+                            </article>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Certifications -->
+                <div class="tab-panel" id="certifications" role="tabpanel">
+                    <div class="certs">
+                        <article class="cert card">
+                            <div class="cert__head">
+                                <img src="assets/img/DeepLearning-AI.webp" alt="DeepLearning.AI" class="cert__logo">
+                                <div>
+                                    <h3 class="cert__title">Machine Learning Specialization</h3>
+                                    <p class="cert__issuer">DeepLearning.AI · Stanford Online · Jul 2025</p>
                                 </div>
                             </div>
-                            <!--==================== CERTIFICATION 4 ====================-->
-                            <div class="certification__content certification__close">
-                                <div class="certification__header">
-                                    <img src="assets/img/github.png" alt="Github" class="certification__icon">
-                                    <div>
-                                        <h1 class="certification__title">Github Education</h1>
-                                        <span class="certification__subtitle">Github • Apr 2025</span>
-                                    </div>
-                                    <i class="uil uil-angle-down certification__arrow"></i>
-                                </div>
-                                <div class="certification__details">
-                                    <div class="certification__info">
-                                        <div class="certification__data">
-                                            <p class="certification__description">
-                                                Completed the Github Foundations course, gaining essential skills in
-                                                version control and collaboration using Git and Github.
-                                            </p>
-                                            <div class="certification__badges-list">
-                                                <ul>
-                                                    <li>Github Foundations</li>
-                                                </ul>
-                                            </div>
-                                            <div class="certification__skills">
-                                                <span class="certification__skill">Version Control</span>
-                                                <span class="certification__skill">Collaboration</span>
-                                            </div>
-                                        </div>
-                                        <div class="certification__badge">
-                                            <img src="assets/img/github-badges/github-foundations.png"
-                                                alt="Python Certificate" class="certification__badge-img">
-                                        </div>
-                                    </div>
+                            <ul class="cert__list">
+                                <li>Supervised Machine Learning: Regression and Classification</li>
+                                <li>Advanced Learning Algorithms</li>
+                                <li>Unsupervised Learning, Recommenders, Reinforcement Learning</li>
+                            </ul>
+                            <a href="https://coursera.org/share/4719a4e85e6490451f6ff366f9c24316" target="_blank"
+                                rel="noopener" class="link-arrow">View credential <i
+                                    class="uil uil-external-link-alt"></i></a>
+                        </article>
+
+                        <article class="cert card">
+                            <div class="cert__head">
+                                <img src="assets/img/langchain-icon.svg" alt="LangChain" class="cert__logo">
+                                <div>
+                                    <h3 class="cert__title">LangChain Academy</h3>
+                                    <p class="cert__issuer">LangChain</p>
                                 </div>
                             </div>
-                            <!--==================== CERTIFICATION 5 ====================-->
-                            <div class="certification__content certification__close">
-                                <div class="certification__header">
-                                    <img src="assets/img/kodekloud-icon.png" alt="KodeKloud"
-                                        class="certification__icon">
-                                    <div>
-                                        <h1 class="certification__title">KodeKloud</h1>
-                                        <span class="certification__subtitle">KodeKloud • Apr 2025</span>
-                                    </div>
-                                    <i class="uil uil-angle-down certification__arrow"></i>
-                                </div>
-                                <div class="certification__details">
-                                    <div class="certification__info">
-                                        <div class="certification__data">
-                                            <p class="certification__description">
-                                                Completed comprehensive courses in cloud computing and containerization
-                                                technologies, gaining hands-on experience with AWS services and Docker
-                                                fundamentals.
-                                            </p>
-                                            <div class="certification__badges-list">
-                                                <ul>
-                                                    <li>Amazon Elastic Container Service (AWS ECS)</li>
-                                                    <li>Docker Training Course for the Absolute Beginner</li>
-                                                </ul>
-                                            </div>
-                                            <div class="certification__skills">
-                                                <span class="certification__skill">AWS ECS</span>
-                                                <span class="certification__skill">Docker</span>
-                                                <span class="certification__skill">Containerization</span>
-                                                <span class="certification__skill">Cloud Computing</span>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <ul class="cert__list">
+                                <li>Introduction to LangChain</li>
+                                <li>Introduction to LangGraph</li>
+                                <li>Introduction to LangSmith</li>
+                            </ul>
+                        </article>
+
+                        <article class="cert card">
+                            <div class="cert__head">
+                                <img src="assets/img/github.webp" alt="GitHub" class="cert__logo">
+                                <div>
+                                    <h3 class="cert__title">GitHub Foundations</h3>
+                                    <p class="cert__issuer">GitHub · Apr 2025</p>
                                 </div>
                             </div>
-                            <!--==================== CERTIFICATION 6 ====================-->
-                            <div class="certification__content certification__close">
-                                <div class="certification__header">
-                                    <img src="assets/img/langchain-icon.svg" alt="LangChain" class="certification__icon">
-                                    <div>
-                                        <h1 class="certification__title">LangChain Academy</h1>
-                                        <span class="certification__subtitle">LangChain</span>
-                                    </div>
-                                    <i class="uil uil-angle-down certification__arrow"></i>
-                                </div>
-                                <div class="certification__details">
-                                    <div class="certification__info">
-                                        <div class="certification__data">
-                                            <p class="certification__description">
-                                                Completed LangChain Academy courses on building, orchestrating, and
-                                                observing LLM applications and agents.
-                                            </p>
-                                            <div class="certification__badges-list">
-                                                <ul>
-                                                    <li>Introduction to LangChain</li>
-                                                    <li>Introduction to LangGraph</li>
-                                                    <li>Introduction to LangSmith</li>
-                                                </ul>
-                                            </div>
-                                            <div class="certification__skills">
-                                                <span class="certification__skill">LLM Applications</span>
-                                                <span class="certification__skill">AI Agents</span>
-                                                <span class="certification__skill">LangGraph</span>
-                                                <span class="certification__skill">Observability</span>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div class="cert__badges">
+                                <img src="assets/img/github-badges/github-foundations.webp" alt="GitHub Foundations badge">
+                            </div>
+                            <a href="https://learn.microsoft.com/api/credentials/share/en-us/ChamodaPramudika-4562/8EB9F5E2138B91D0?sharingId=17A56C1FBB0E7EE5"
+                                target="_blank" rel="noopener" class="link-arrow">View credential <i
+                                    class="uil uil-external-link-alt"></i></a>
+                        </article>
+
+                        <article class="cert card">
+                            <div class="cert__head">
+                                <img src="assets/img/kaggle-logo.webp" alt="Kaggle" class="cert__logo">
+                                <div>
+                                    <h3 class="cert__title">Kaggle Learn</h3>
+                                    <p class="cert__issuer">Kaggle · Jul 2025</p>
                                 </div>
                             </div>
-                        </div>
+                            <ul class="cert__list">
+                                <li>Intro to Machine Learning</li>
+                                <li>Intermediate Machine Learning</li>
+                                <li>Intro to Deep Learning</li>
+                                <li>Computer Vision</li>
+                            </ul>
+                        </article>
+
+                        <article class="cert card">
+                            <div class="cert__head">
+                                <img src="assets/img/kodekloud-icon.webp" alt="KodeKloud" class="cert__logo">
+                                <div>
+                                    <h3 class="cert__title">AWS ECS &amp; Docker</h3>
+                                    <p class="cert__issuer">KodeKloud · Apr 2025</p>
+                                </div>
+                            </div>
+                            <ul class="cert__list">
+                                <li>Amazon Elastic Container Service (AWS ECS)</li>
+                                <li>Docker Training Course for the Absolute Beginner</li>
+                            </ul>
+                        </article>
+
+                        <article class="cert card">
+                            <div class="cert__head">
+                                <img src="assets/img/Amazon_Web_Services.webp" alt="AWS" class="cert__logo">
+                                <div>
+                                    <h3 class="cert__title">AWS Educate</h3>
+                                    <p class="cert__issuer">Amazon Web Services · Apr 2025</p>
+                                </div>
+                            </div>
+                            <div class="cert__badges">
+                                <img src="assets/img/aws-badges/aws-educate-web-builder.webp" alt="AWS Educate Web Builder"
+                                    title="Web Builder">
+                                <img src="assets/img/aws-badges/aws-educate-introduction-to-cloud-101.webp"
+                                    alt="AWS Educate Introduction to Cloud 101" title="Introduction to Cloud 101">
+                                <img src="assets/img/aws-badges/aws-educate-getting-started-with-storage.webp"
+                                    alt="AWS Educate Getting Started with Storage" title="Getting Started with Storage">
+                                <img src="assets/img/aws-badges/aws-educate-getting-started-with-serverless.webp"
+                                    alt="AWS Educate Getting Started with Serverless"
+                                    title="Getting Started with Serverless">
+                                <img src="assets/img/aws-badges/aws-educate-introduction-to-generative-ai.webp"
+                                    alt="AWS Educate Introduction to Generative AI" title="Introduction to Generative AI">
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!--==================== SERVICES ====================
-        <section class="services section" id="services">
-            <h2 class="section__title">Services</h2>
-            <span class="section__subtitle">What I offer</span>
-            <div class="services__container container grid">
-                ==================== SERVICES 1 ====================
-                <div class="services__content">
-                    <div>
-                        <i class="uil uil-web-grid services__icon"></i>
-                        <h3 class="services__title">Ui/Ux <br> Designer</h3>
-                    </div>
-                    <span class="button button--flex button--small button--link services__button">
-                        View More
-                        <i class="uil uil-arrow-right button__icon"></i>
-                    </span>
-                    <div class="services__modal">
-                        <div class="services__modal-content">
-                            <h4 class="services__modal-title">Ui/Ux <br> Designer</h4>
-                            <i class="uil uil-times services__modal-close"></i>
-                            <ul class="services__modal-services grid">
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                ==================== SERVICES 2 ====================
-                <div class="services__content">
-                    <div>
-                        <i class="uil uil-arrow services__icon"></i>
-                        <h3 class="services__title">Frontend <br> Developer</h3>
-                    </div>
-                    <span class="button button--flex button--small button--link services__button">
-                        View More
-                        <i class="uil uil-arrow-right button__icon"></i>
-                    </span>
-                    <div class="services__modal">
-                        <div class="services__modal-content">
-                            <h4 class="services__modal-title">Frontend <br> Developer</h4>
-                            <i class="uil uil-times services__modal-close"></i>
-                            <ul class="services__modal-services grid">
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                ==================== SERVICES 3 ====================
-                <div class="services__content">
-                    <div>
-                        <i class="uil uil-pen services__icon"></i>
-                        <h3 class="services__title">Branding <br> Designer</h3>
-                    </div>
-                    <span class="button button--flex button--small button--link services__button">
-                        View More
-                        <i class="uil uil-arrow-right button__icon"></i>
-                    </span>
-                    <div class="services__modal">
-                        <div class="services__modal-content">
-                            <h4 class="services__modal-title">Branding <br> Designer</h4>
-                            <i class="uil uil-times services__modal-close"></i>
-                            <ul class="services__modal-services grid">
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I develop the user interface for your website</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        -->
+        <!--==================== PROJECTS ====================-->
+        <section class="section" id="projects">
+            <div class="container">
+                <header class="section__head" data-reveal="up">
+                    <span class="eyebrow">04 · Projects</span>
+                    <h2 class="section__title">Things I’ve built</h2>
+                    <p class="section__subtitle">From research pipelines to real-time multiplayer apps.</p>
+                </header>
 
-        <!--==================== PORTFOLIO ====================-->
-        <section class="portfolio section" id="projects">
-            <h2 class="section__title">Projects</h2>
-            <span class="section__subtitle">Most recent work</span>
-            <div class="portfolio__all-projects">
-                <a href="https://github.com/ChamoDa01?tab=repositories" target="_blank"
-                    class="button portfolio__button-all">
-                    <i class="uil uil-github"></i> All Projects
-                </a>
-            </div>
-            <div class="portfolio__grid container">
-                <!-- Project 1 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/projects/chest-ct.svg" alt="Chest CT Classification" class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">Multi-Abnormality Chest CT Classification<span
-                                style="color: orange; font-size: small"> (FYP • Ongoing)</span></h3>
-                        <p class="portfolio__description">
-                            A resource-efficient, 2D slice-based chest CT classification pipeline using pretrained
-                            vision encoders, study-level aggregation, and multi-label classification. Investigating
-                            computationally efficient slice selection and local domain adaptation techniques to improve
-                            performance across different CT domains.
-                            <br><b>Tech:</b> Python, PyTorch
-                        </p>
-                        <a href="https://github.com/FYP22-ChestAI/ChestCT-Multi-Abnormality-Classifier.git"
-                            target="_blank" class="button portfolio__button">Source</a>
-                    </div>
+                <!--
+                    To add a project: copy one <article class="project ..."> block.
+                    The first 6 are shown; the rest appear with "Load more".
+                -->
+                <div class="projects" id="projects-grid">
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/projects/chest-ct.svg" alt="Chest CT classification" loading="lazy">
+                            <span class="project__badge project__badge--live">FYP · Ongoing</span>
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Multi-Abnormality Chest CT Classification</h3>
+                            <p class="project__text">A resource-efficient, 2D slice-based chest CT classification
+                                pipeline using pretrained vision encoders, study-level aggregation, and multi-label
+                                classification, exploring efficient slice selection and local domain adaptation across
+                                CT domains.</p>
+                            <div class="tags">
+                                <span class="tag">Python</span><span class="tag">PyTorch</span>
+                                <span class="tag">Computer Vision</span>
+                            </div>
+                            <div class="project__links">
+                                <a href="https://github.com/FYP22-ChestAI/ChestCT-Multi-Abnormality-Classifier"
+                                    target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+                                    <i class="uil uil-github-alt"></i><span>Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/projects/physics-game.svg" alt="Real-time multiplayer physics game"
+                                loading="lazy">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Real-Time Multiplayer Physics Game</h3>
+                            <p class="project__text">A collaborative game where players solve physics problems by
+                                analysing energy transformations in videos. Matchmaking with pre-tests, waiting rooms,
+                                synchronized three-player rooms over WebSockets, real-time chat, and an admin dashboard
+                                capturing gameplay data for research.</p>
+                            <div class="tags">
+                                <span class="tag">React.js</span><span class="tag">Express.js</span>
+                                <span class="tag">Socket.IO</span><span class="tag">MongoDB</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/projects/edunex.svg" alt="EduNex online course platform"
+                                loading="lazy">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">EduNex – Online Course Platform</h3>
+                            <p class="project__text">A subscription-based e-learning platform with course management,
+                                progress tracking, and automated certificates. Led the team, built the student frontend
+                                in Next.js, and implemented an auth microservice with Spring Boot, Keycloak, and Google
+                                OAuth.</p>
+                            <div class="tags">
+                                <span class="tag">Next.js</span><span class="tag">Spring Boot</span>
+                                <span class="tag">PostgreSQL</span><span class="tag">Keycloak</span>
+                            </div>
+                            <div class="project__links">
+                                <a href="https://github.com/EduNex-Academy" target="_blank" rel="noopener"
+                                    class="btn btn--ghost btn--sm">
+                                    <i class="uil uil-github-alt"></i><span>Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/MyCampusHome.webp" alt="MyCampusHome" loading="lazy">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">MyCampusHome – Student Housing</h3>
+                            <p class="project__text">A platform for finding accommodation near Sri Lankan universities,
+                                with JWT and Google OAuth. Led frontend development, integrated OpenStreetMap for
+                                location-based discovery, and worked on REST APIs, Cloudinary uploads, and Redux state.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">React.js</span><span class="tag">Tailwind</span>
+                                <span class="tag">Express.js</span><span class="tag">MongoDB</span>
+                                <span class="tag">Redux</span>
+                            </div>
+                            <div class="project__links">
+                                <a href="https://github.com/ChamoDa01/MyCampusHome" target="_blank" rel="noopener"
+                                    class="btn btn--ghost btn--sm">
+                                    <i class="uil uil-github-alt"></i><span>Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/VibeSync.webp" alt="VibeSync music app" loading="lazy">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">VibeSync</h3>
+                            <p class="project__text">A music streaming web app that classifies tracks by genre and mood
+                                using deep learning models and generates personalized playlists, with library
+                                management, playback, and smart recommendations.</p>
+                            <div class="tags">
+                                <span class="tag">Deep Learning</span><span class="tag">Audio Classification</span>
+                                <span class="tag">Web App</span>
+                            </div>
+                            <div class="project__links">
+                                <a href="https://github.com/ChamoDa01/Music-Genre-Mood-Classifier" target="_blank"
+                                    rel="noopener" class="btn btn--ghost btn--sm">
+                                    <i class="uil uil-github-alt"></i><span>Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/SCMS-Project.webp" alt="Supply chain management system" loading="lazy">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Supply Chain Management System</h3>
+                            <p class="project__text">A supply chain platform with dedicated interfaces for clients,
+                                managers, administrators, and drivers, enabling order tracking, inventory management,
+                                and streamlined logistics.</p>
+                            <div class="tags">
+                                <span class="tag">React.js</span><span class="tag">Express.js</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="project__links">
+                                <a href="https://github.com/ChamoDa01/SCMS-Project" target="_blank" rel="noopener"
+                                    class="btn btn--ghost btn--sm">
+                                    <i class="uil uil-github-alt"></i><span>Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/RPAL-release.webp" alt="RPAL interpreter" loading="lazy">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">RPAL Interpreter</h3>
+                            <p class="project__text">An RPAL (Right-reference Pure Applicative Language) interpreter
+                                in Java with a lexical analyzer, recursive descent parser, AST and standardized tree
+                                generation, and a CSE machine supporting lambda calculus evaluation and environments.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Java</span><span class="tag">Compilers</span>
+                            </div>
+                            <div class="project__links">
+                                <a href="https://github.com/ChamoDa01/RPAL-INTERPRETER" target="_blank" rel="noopener"
+                                    class="btn btn--ghost btn--sm">
+                                    <i class="uil uil-github-alt"></i><span>Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card spotlight">
+                        <div class="project__media">
+                            <img src="assets/img/CPU-design.webp" alt="Simple CPU design" loading="lazy">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Simple CPU Design</h3>
+                            <p class="project__text">A basic CPU architecture in VHDL covering instruction execution and
+                                data processing, tested and verified on an FPGA board.</p>
+                            <div class="tags">
+                                <span class="tag">VHDL</span><span class="tag">FPGA</span>
+                                <span class="tag">Digital Design</span>
+                            </div>
+                            <div class="project__links">
+                                <a href="https://github.com/ChamoDa01/Simple_CPU_Design" target="_blank" rel="noopener"
+                                    class="btn btn--ghost btn--sm">
+                                    <i class="uil uil-github-alt"></i><span>Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <!-- Project 2 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/projects/physics-game.svg" alt="Real-Time Multiplayer Physics Game"
-                        class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">Real-Time Multiplayer Physics Game</h3>
-                        <p class="portfolio__description">
-                            A collaborative multiplayer game where players solve physics problems by analysing energy
-                            transformations in video scenarios. Features matchmaking with pre-tests, waiting rooms,
-                            synchronized three-player rooms over WebSockets, real-time chat, and an admin dashboard
-                            that captures gameplay events, responses, and chat logs for research analysis.
-                            <br><b>Tech:</b> MongoDB, Express.js, React.js, Socket.IO
-                        </p>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/projects/edunex.svg" alt="EduNex Online Course Platform" class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">EduNex - Online Course Platform</h3>
-                        <p class="portfolio__description">
-                            A subscription-based e-learning platform with course management, progress tracking, and
-                            automated certificate generation. Led the team, built the student frontend with Next.js,
-                            and implemented an authentication microservice with Spring Boot, Keycloak, and Google OAuth.
-                            <br><b>Tech:</b> Next.js, Spring Boot, PostgreSQL, Keycloak
-                        </p>
-                        <a href="https://github.com/EduNex-Academy" target="_blank"
-                            class="button portfolio__button">Source</a>
-                    </div>
-                </div>
-                <!-- Project 4 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/MyCampusHome.png" alt="MyCampusHome" class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">MyCampusHome - Student Housing Platform</h3>
-                        <p class="portfolio__description">
-                            A student accommodation platform for discovering housing near Sri Lankan universities, with
-                            JWT and Google OAuth authentication. Led frontend development, integrated OpenStreetMap for
-                            location-based property discovery, and contributed to REST APIs, Cloudinary image uploads,
-                            and Redux state management.
-                            <br><b>Tech:</b> React.js, Tailwind CSS, Express.js, MongoDB, Redux, Cloudinary
-                        </p>
-                        <a href="https://github.com/ChamoDa01/MyCampusHome.git" target="_blank"
-                            class="button portfolio__button">Source</a>
-                    </div>
-                </div>
-                <!-- Project 5 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/VibeSync.png" alt="Music Genre & Mood Classifier" class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">VibeSync</h3>
-                        <p class="portfolio__description">
-                            A music streaming web application that classifies music tracks by
-                            genre and mood using deep learning models, and generates personalized playlists based on
-                            user preferences. Features include music library management, song playback functionality,
-                            and intelligent recommendations.
-                        </p>
-                        <a href="https://github.com/ChamoDa01/Music-Genre-Mood-Classifier.git"
-                            class="button portfolio__button">Source</a>
-                    </div>
-                </div>
-                <!-- Project 6 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/SCMS-Project.jpg" alt="SCMS Website" class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">Supply Chain Management System (SCMS)</h3>
-                        <p class="portfolio__description">
-                            A React-based supply chain management platform with Express and MySQL.
-                            Features dedicated interfaces for clients, managers, administrators, and drivers,
-                            enabling efficient order tracking, inventory management, and streamlined logistics
-                            operations.
-                        </p>
-                        <a href="https://github.com/ChamoDa01/SCMS-Project.git"
-                            class="button portfolio__button">Source</a>
-                    </div>
-                </div>
-                <!-- Project 7 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/CPU-design.png" alt="Brand Design" class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">Simple CPU Design</h3>
-                        <p class="portfolio__description">A basic CPU architecture implemented using VHDL, focusing on
-                            core functionalities such as instruction execution and data processing. The design was
-                            tested and verified on an FPGA board, ensuring accurate hardware-level performance and
-                            functionality. This project demonstrates a strong understanding of digital design principles
-                            and hardware implementation.</p>
-                        <a href="https://github.com/ChamoDa01/Simple_CPU_Design.git"
-                            class="button portfolio__button">Source</a>
-                    </div>
-                </div>
-                <!-- Project 8 -->
-                <div class="portfolio__card">
-                    <img src="assets/img/RPAL-release.png" alt="RPAL Compiler" class="portfolio__img">
-                    <div class="portfolio__content">
-                        <h3 class="portfolio__title">RPAL Compiler</h3>
-                        <p class="portfolio__description">
-                            Developed a RPAL (Right-reference Pure Applicative Language) compiler in Java. The compiler
-                            features a
-                            complete lexical analyzer, recursive descent parser, and generates an Abstract Syntax Tree
-                            (AST), a Standardized Tree (ST), and control structures for the CSE Machine.
-                            Implements advanced features including lambda calculus evaluation, environment management,
-                            and functional
-                            programming constructs.
-                        </p>
-                        <a href="https://github.com/ChamoDa01/RPAL-INTERPRETER.git"
-                            class="button portfolio__button">Source</a>
-                    </div>
+
+                <div class="projects__more">
+                    <button class="btn btn--ghost" id="load-more" type="button">
+                        <span>Load more projects</span><i class="uil uil-angle-down"></i>
+                    </button>
+                    <a href="https://github.com/ChamoDa01?tab=repositories" target="_blank" rel="noopener"
+                        class="btn btn--text">
+                        <span>All repositories on GitHub</span><i class="uil uil-arrow-up-right"></i>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!--==================== PROJECT IN MIND ====================-->
-        <section class="project section">
-            <div class="project__bg">
-                <div class="project__container container grid">
-                    <div class="project__data">
-                        <h2 class="project__title">Open to new opportunities</h2>
-                        <p class="project__description">Looking for an engineer for AI, automation, or full-stack work? Let’s build something together.</p>
-                        <a href="#contact" class="button button--flex button--white">
-                            Contact Me
-                            <i class="uil uil-message project__icon button__icon"></i>
+        <!--==================== CTA ====================-->
+        <section class="section section--tight">
+            <div class="container">
+                <div class="cta" data-reveal="zoom">
+                    <div>
+                        <h2 class="cta__title">Open to new opportunities</h2>
+                        <p class="cta__text">Looking for an engineer for AI, automation, or full-stack work? Let’s
+                            build something together.</p>
+                    </div>
+                    <a href="#contact" class="btn btn--light">
+                        <span>Get in touch</span><i class="uil uil-message"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!--==================== CONTACT ====================-->
+        <section class="section" id="contact">
+            <div class="container">
+                <header class="section__head" data-reveal="up">
+                    <span class="eyebrow">05 · Contact</span>
+                    <h2 class="section__title">Let’s work together</h2>
+                    <p class="section__subtitle">Have a question or an opportunity? My inbox is always open.</p>
+                </header>
+
+                <div class="contact">
+                    <div class="contact__info">
+                        <a href="mailto:chamoda.22@cse.mrt.ac.lk" class="contact__card card" data-reveal="right">
+                            <span class="contact__icon"><i class="uil uil-envelope"></i></span>
+                            <div>
+                                <h3>Email</h3>
+                                <p>chamoda.22@cse.mrt.ac.lk</p>
+                            </div>
                         </a>
+                        <a href="tel:+94775087146" class="contact__card card" data-reveal="right"
+                            style="--d: 80ms">
+                            <span class="contact__icon"><i class="uil uil-phone"></i></span>
+                            <div>
+                                <h3>Phone</h3>
+                                <p>+94 77 508 7146</p>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/chamoda-pramudika-86a08a304/" target="_blank"
+                            rel="noopener" class="contact__card card" data-reveal="right" style="--d: 160ms">
+                            <span class="contact__icon"><i class="uil uil-linkedin-alt"></i></span>
+                            <div>
+                                <h3>LinkedIn</h3>
+                                <p>Chamoda Pramudika</p>
+                            </div>
+                        </a>
+                        <div class="contact__card card" data-reveal="right" style="--d: 240ms">
+                            <span class="contact__icon"><i class="uil uil-map-marker"></i></span>
+                            <div>
+                                <h3>Location</h3>
+                                <p>Ambalangoda, Sri Lanka</p>
+                            </div>
+                        </div>
                     </div>
-                    <img src="assets/img/project.png" alt="" class="project__img">
-                </div>
-            </div>
-        </section>
 
-        <!-- ==================== TESTIMONIAL ====================
-        <section class="testimonial section">
-            <h2 class="section__title">Testimonial</h2>
-            <span class="section__subtitle">What my clients say</span>
-            <div class="testimonial__container container swiper-container">
-                <div class="swiper-wrapper">
-                    ==================== TESTIMONIAL 1 ====================
-                    <div class="testimonial__content swiper-slide">
-                        <div class="testimonial__data">
-                            <div class="testimonial__header">
-                                <img src="assets/img/testimonial1.jpg" alt="" class="testimonial__img">
-                                <div>
-                                    <h3 class="testimonial__name">Sara Smith</h3>
-                                    <span class="testimonial__client">Client</span>
-                                </div>
+                    <form id="contact-form" class="contact__form card" data-reveal="left">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" placeholder="Your name" required>
                             </div>
-                            <div>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="you@example.com" required>
                             </div>
                         </div>
-                        <p class="testimonial__description">
-                            I get a good impression, I carry out my project with all the possible quality and attention
-                            and support 24 hours a day.
-                        </p>
-                    </div>
-                    ==================== TESTIMONIAL 2 ====================
-                    <div class="testimonial__content swiper-slide">
-                        <div class="testimonial__data">
-                            <div class="testimonial__header">
-                                <img src="assets/img/testimonial2.jpg" alt="" class="testimonial__img">
-                                <div>
-                                    <h3 class="testimonial__name">Matt Robinson</h3>
-                                    <span class="testimonial__client">Client</span>
-                                </div>
-                            </div>
-                            <div>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                            </div>
+                        <div class="field">
+                            <label for="project">Subject</label>
+                            <input type="text" id="project" placeholder="What’s this about?">
                         </div>
-                        <p class="testimonial__description">
-                            I get a good impression, I carry out my project with all the possible quality and attention
-                            and support 24 hours a day.
-                        </p>
-                    </div>
-                    ==================== TESTIMONIAL 3 ====================
-                    <div class="testimonial__content swiper-slide">
-                        <div class="testimonial__data">
-                            <div class="testimonial__header">
-                                <img src="assets/img/testimonial3.jpg" alt="" class="testimonial__img">
-                                <div>
-                                    <h3 class="testimonial__name">Raul Harris</h3>
-                                    <span class="testimonial__client">Client</span>
-                                </div>
-                            </div>
-                            <div>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                                <i class="uil uil-star testimonial__icon"></i>
-                            </div>
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="6" placeholder="Tell me a little about it..."
+                                required></textarea>
                         </div>
-                        <p class="testimonial__description">
-                            I get a good impression, I carry out my project with all the possible quality and attention
-                            and support 24 hours a day.
-                        </p>
-                    </div>
+                        <div class="contact__actions">
+                            <button type="submit" class="btn btn--primary" id="submit-btn">
+                                <span>Send message</span><i class="uil uil-message"></i>
+                            </button>
+                            <p class="form-status" id="form-status" role="status"></p>
+                        </div>
+                    </form>
                 </div>
-                <div class="swiper-pagination swiper-pagination-testimonial"></div>
-            </div>
-        </section>
-        -->
-
-        <!--==================== CONTACT ME ====================-->
-        <section class="contact section" id="contact">
-            <h2 class="section__title">Contact Me</h2>
-            <span class="section__subtitle">Get in touch</span>
-            <div class="contact__container container grid">
-                <div>
-                    <div class="contact__information">
-                        <i class="uil uil-phone contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title">Call Me</h3>
-                            <span class="contact__subtitle">+94 77 508 7146</span>
-                        </div>
-                    </div>
-                    <div class="contact__information">
-                        <i class="uil uil-envelope contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title">Email</h3>
-                            <span class="contact__subtitle">chamoda.22@cse.mrt.ac.lk</span>
-                        </div>
-                    </div>
-                    <div class="contact__information">
-                        <i class="uil uil-map-marker contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title">Location</h3>
-                            <span class="contact__subtitle">Ambalangoda, Sri Lanka</span>
-                        </div>
-                    </div>
-                </div>
-                <form id="contact-form" class="contact__form grid">
-                    <div class="contact__inputs grid">
-                        <div class="contact__content">
-                            <label for="name" class="contact__label">Name</label>
-                            <input type="text" id="name" class="contact__input" required>
-                        </div>
-                        <div class="contact__content">
-                            <label for="email" class="contact__label">Email</label>
-                            <input type="email" id="email" class="contact__input" required>
-                        </div>
-                    </div>
-                    <div class="contact__content">
-                        <label for="project" class="contact__label">Project</label>
-                        <input type="text" id="project" class="contact__input">
-                    </div>
-                    <div class="contact__content">
-                        <label for="message" class="contact__label">Message</label>
-                        <textarea id="message" cols="0" rows="7" class="contact__input" required></textarea>
-                    </div>
-                    <div>
-                        <button type="submit" class="button button--flex submit__btn">
-                            Send Message
-                            <i class="uil uil-message button__icon"></i>
-                        </button>
-                    </div>
-                </form>
             </div>
         </section>
     </main>
 
     <!--==================== FOOTER ====================-->
     <footer class="footer">
-        <div class="footer__bg">
-            <div class="footer__container container grid">
-                <div>
-                    <h1 class="footer__title">Chamoda Pramudika</h1>
-                    <span class="footer__subtitle">CSE | University of Moratuwa</span>
-                </div>
-                <div class="footer__socials">
-                    <a href="https://www.linkedin.com/in/chamoda-pramudika-86a08a304/" target="_blank"
-                        class="footer__social">
-                        <i class="uil uil-linkedin-alt"></i>
-                    </a>
-                    <a href="https://github.com/ChamoDa01/" target="_blank" class="footer__social">
-                        <i class="uil uil-github-alt"></i>
-                    </a>
-                </div>
+        <div class="container footer__inner">
+            <div>
+                <a href="#home" class="nav__logo">
+                    <img src="assets/img/logo.svg" alt="" class="nav__logo-mark" width="36" height="36">
+                    <span class="nav__logo-text">Chamoda<span>.</span></span>
+                </a>
+                <p class="footer__tag">CSE Undergraduate · University of Moratuwa</p>
             </div>
-            <p class="footer__copy">&#169; Chamoda. All right reserved</p>
+            <ul class="footer__links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="footer__socials">
+                <a href="https://www.linkedin.com/in/chamoda-pramudika-86a08a304/" target="_blank" rel="noopener"
+                    class="social" aria-label="LinkedIn"><i class="uil uil-linkedin-alt"></i></a>
+                <a href="https://github.com/ChamoDa01/" target="_blank" rel="noopener" class="social"
+                    aria-label="GitHub"><i class="uil uil-github-alt"></i></a>
+                <a href="mailto:chamoda.22@cse.mrt.ac.lk" class="social" aria-label="Email"><i
+                        class="uil uil-envelope"></i></a>
+            </div>
         </div>
+        <p class="footer__copy">&copy; <span id="year">2026</span> Chamoda Pramudika. All rights reserved.</p>
     </footer>
 
-    <!--==================== SCROLL TOP ====================-->
-    <a href="#" class="scrollup" id="scroll-up">
-        <i class="uil uil-angle-up scrollup__icon"></i>
+    <!-- Scroll to top -->
+    <a href="#home" class="scrollup" id="scroll-up" aria-label="Back to top">
+        <i class="uil uil-arrow-up"></i>
     </a>
 
-    <!--==================== SWIPER JS ====================-->
-    <script src="assets/js/swiper-bundle.min.js"></script>
-
-    <!--==================== MAIN JS ====================-->
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=2.4"></script>
 </body>
 
 </html>
