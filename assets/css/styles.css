@@ -1121,6 +1121,49 @@ main {
   border-color: var(--accent);
 }
 
+.skill__icons .tech-logo {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  transition: transform var(--t-fast), border-color var(--t);
+}
+
+.skill__icons .tech-logo:hover {
+  transform: translateY(-3px) scale(1.08);
+  border-color: var(--accent);
+}
+
+.tech-logo img {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* Single-colour logos follow the theme text colour */
+.tech-logo--mono::before {
+  content: "";
+  width: 1.4rem;
+  height: 1.4rem;
+  background: var(--title);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+.tech-logo--openai {
+  --logo: url("../img/tech/openai.svg");
+}
+
+.tech-logo--langchain {
+  --logo: url("../img/tech/langchain.svg");
+}
+
+.tech-logo--mcp {
+  --logo: url("../img/tech/mcp.svg");
+}
+
 /*==================== JOURNEY ====================*/
 .tabs {
   display: flex;
