@@ -774,6 +774,15 @@ main {
   background: var(--grad);
 }
 
+.float-chip__logo {
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 3px;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
 .float-chip strong {
   display: block;
   font-size: 0.82rem;
@@ -1275,6 +1284,58 @@ main {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
+}
+
+.timeline__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.org-logos {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.org-logo {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  height: 3.25rem;
+  min-width: 3.25rem;
+  padding: 0.35rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.org-logo img {
+  display: block;
+  height: 2.55rem;
+  width: auto;
+  max-width: 8.5rem;
+  object-fit: contain;
+}
+
+.org-logo--wide img {
+  height: 2.05rem;
+}
+
+.org-logo--fill img {
+  height: 3.25rem;
+}
+
+.org-logo--wide {
+  padding: 0.6rem 0.8rem;
+}
+
+/* Logos with their own background fill the tile */
+.org-logo--fill {
+  padding: 0;
+  background: #000;
 }
 
 .timeline__title {
@@ -2033,6 +2094,34 @@ a.contact__card:hover {
 
   .timeline__card {
     padding: 1.25rem;
+  }
+
+  .timeline__brand {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .org-logo {
+    height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  .org-logo img {
+    height: 2.1rem;
+  }
+
+  .org-logo--wide img {
+    height: 1.6rem;
+  }
+
+  .org-logo--fill img {
+    height: 2.75rem;
+  }
+
+  .float-chip__logo {
+    width: 1.8rem;
+    height: 1.8rem;
   }
 
   .field-row {
